@@ -691,6 +691,78 @@ input:disabled,select:disabled{background:#E9E1CC;color:#A2947A;border-color:#BB
   .cal .bar{font-size:11.5px;padding:0 5px} .cal .bar .t{display:none}
   .ev-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* ── 每日揪團的精簡登記表單（放在揪團清單上方）與掛機揪團 ── */
+.reg-compact{margin-bottom:14px}
+.reg-compact .panel-title{padding:6px 14px;font-size:14px}
+.reg-compact .panel-body{padding:10px 14px 12px}
+.reg-fold-title{cursor:pointer;user-select:none}
+.reg-fold-btn{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#fff;background:#ffffff26;border:1px solid #ffffff55;border-radius:3px;padding:1px 8px;white-space:nowrap}
+.reg-compact.folded .panel-body{display:none}
+.reg-compact label{font-size:12.5px;margin-bottom:3px;letter-spacing:0}
+.reg-compact input,.reg-compact select{font-size:14px;padding:6px 8px}
+.reg-compact .btn{font-size:14px;padding:7px 18px;letter-spacing:1px;white-space:nowrap}
+.reg-compact .reg-srv{margin-bottom:8px;padding:3px 10px;font-size:13px}
+.reg-compact .reg-srv b{font-size:13.5px}
+.reg-compact .reg-srv small{display:none}
+.reg-compact .id-cards{margin-bottom:8px;padding:5px 10px;display:flex;align-items:center;gap:8px}
+.reg-compact .id-cards-title{margin:0;font-size:13px;white-space:nowrap;cursor:help}
+.reg-compact .id-cards-list{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 0 4px}
+.reg-compact .id-card{font-size:12.5px;padding:3px 9px;white-space:nowrap;flex:0 0 auto}
+.form-grid.reg-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.55fr) minmax(0,.8fr) minmax(0,1.6fr) minmax(0,.75fr) auto;gap:8px 10px;align-items:end}
+.form-grid.idle-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.5fr) minmax(0,.8fr) minmax(0,2fr) auto;gap:8px 10px;align-items:end}
+.reg-compact .skills-wrap{margin:0 0 6px;padding:6px 10px}
+.reg-compact .skills-wrap .skills-title{font-size:13px;margin-bottom:4px}
+.reg-compact .skills-list{gap:4px 10px;font-size:13px}
+.reg-compact .skills-list .lv-row{flex-basis:auto;gap:4px 9px;padding:1px 0;margin-right:10px}
+.reg-compact .skills-list label{font-size:13px;gap:4px}
+.reg-compact .skills-list input{transform:none}
+.reg-compact .notice{margin:0 0 6px;padding:6px 10px;font-size:13px}
+.reg-opts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.reg-compact .chk-row{margin-top:0;font-size:13px;font-weight:700}
+.reg-compact .chk-row input{transform:none}
+.reg-compact .chk-row.leader-chk{padding:2px 8px;margin-top:0;border-width:1.5px}
+.reg-compact .pw-wrap{margin-top:6px}
+.reg-rules{margin-top:6px}
+.reg-rules summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--ro-blue-dark);width:max-content}
+.reg-rules .hint{line-height:1.7}
+.idle-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:10px}
+.idle-filter label{display:flex;align-items:center;gap:6px;margin:0;font-size:13.5px;letter-spacing:0;white-space:nowrap}
+.idle-filter input{width:72px;padding:6px 8px;font-size:14px}
+.idle-filter select{width:auto;padding:6px 8px;font-size:14px}
+.idle-filter .btn.small{padding:5px 12px;font-size:13px;letter-spacing:1px}
+.idle-list{display:flex;flex-direction:column;gap:6px}
+.idle-row{display:grid;grid-template-columns:58px 60px minmax(0,1.1fr) minmax(0,1.5fr) 78px auto;align-items:center;gap:6px 10px;padding:8px 12px;background:#FFFDF6;border:1.5px solid #CDBB92;border-radius:5px;font-size:14.5px}
+.idle-row.mine{border-color:var(--ro-blue);background:#EEF2F8}
+.idle-lv{font-weight:900;color:var(--ro-blue-dark);white-space:nowrap}
+.idle-job{font-weight:700;white-space:nowrap}
+.idle-name{min-width:0;overflow-wrap:anywhere}
+.idle-lead{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:900;color:#8a5a10;background:#D9A44133;border:1px solid var(--gold);border-radius:3px;padding:0 5px;white-space:nowrap;vertical-align:1px}
+.idle-place{min-width:0;overflow-wrap:anywhere;color:var(--wood-dark)}
+.idle-time{font-size:12.5px;color:#7A6845;text-align:right;white-space:nowrap}
+.idle-x{font-family:inherit;font-size:15px;font-weight:900;line-height:1;cursor:pointer;color:#fff;background:linear-gradient(180deg,#D45A44,#A83A26);border:1px solid #6E2314;border-radius:4px;width:30px;height:30px}
+.idle-x:hover{filter:brightness(1.08)}
+.idle-mine{margin-bottom:12px;padding:8px 10px;border:1.5px dashed var(--ro-blue);border-radius:6px;background:#4A6FA50d}
+.idle-mine-title{font-weight:900;font-size:13.5px;margin-bottom:6px;color:var(--ro-blue-dark);letter-spacing:1px}
+.idle-mine-title small{font-weight:400;color:#7A6845;letter-spacing:0;margin-left:6px}
+@media (max-width:1024px){
+  .form-grid.reg-grid,.form-grid.idle-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .reg-grid .g-id,.reg-grid .g-act,.idle-grid .g-id{grid-column:span 2}
+  .idle-grid .g-place{grid-column:span 3}
+}
+@media (max-width:720px){
+  .form-grid.reg-grid,.form-grid.idle-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .reg-grid .g-id,.reg-grid .g-act,.idle-grid .g-id,.idle-grid .g-place,.idle-grid .g-btn{grid-column:1/-1}
+  .reg-compact input,.reg-compact select{font-size:16px;padding:8px}   /* 16px 以上 iOS 不會自動放大 */
+  .reg-compact .btn{width:100%;padding:9px 12px}
+  .reg-compact .skills-wrap .skills-title small{display:none}
+  .reg-fold-title small{flex-basis:auto!important;margin-left:auto}
+  .reg-compact .chk-row{min-height:32px}
+  .reg-opts{gap:2px 14px}
+  .idle-filter input,.idle-filter select{font-size:16px}
+  .idle-row{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"lv job time x" "name name name name" "place place place place";gap:3px 8px;padding:8px 10px}
+  .idle-lv{grid-area:lv} .idle-job{grid-area:job} .idle-name{grid-area:name} .idle-place{grid-area:place} .idle-time{grid-area:time} .idle-x{grid-area:x}
+}
+
 /* ── 手機版（RWD）：頂端列「≡ 功能」＋站名；功能列與登入區收進左側滑出選單（版面同 PC 側欄） ── */
 @media (max-width:720px){
   .m-top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;padding:8px 12px;background:linear-gradient(180deg,var(--ro-blue) 0%,var(--ro-blue-dark) 100%);border-bottom:3px solid var(--gold)}
@@ -811,8 +883,8 @@ button{touch-action:manipulation}
       <div class="nav-group" id="nav-party-group">
         <button class="nav-btn" id="nav-party" onclick="navGroupToggle('nav-party-group')" aria-haspopup="true">⚔️ 組隊揪團<span class="caret">▾</span></button>
         <div class="nav-sub" id="nav-party-sub">
-          <button id="nav-home" onclick="showView('home')">📝 登記揪團</button>
-          <button id="nav-all" onclick="showView('all')">📋 所有揪團</button>
+          <button id="nav-all" onclick="showView('all')">📅 每日揪團</button>
+          <button id="nav-idle" onclick="showView('idle')">💤 掛機揪團</button>
         </div>
       </div>
       <button class="nav-btn" id="nav-bc" onclick="showView('bc')">📢 廣播訊息</button>
@@ -857,6 +929,10 @@ button{touch-action:manipulation}
       <div class="panel-title"><span>📋 更新紀錄</span> <small>網站每次更新的內容，最新的在最上面</small></div>
       <div class="panel-body log-list" style="padding:6px 18px 16px">
         <article class="log-item">
+          <h3><time>2026/12/19</time>新增掛機揪團、登記與所有揪團合併為「每日揪團」</h3>
+          <ul><li>功能列的「組隊揪團」改為兩個選項：「每日揪團」與「掛機揪團」。</li><li>每日揪團：登記表單改成精簡版，直接放在揪團清單上方，登記完馬上就能在下方看到自己的團。表單可以按「收合」收起來，手機預設收合，一進來就看得到揪團清單；詳細規則收在「規則說明」裡。</li><li>新增掛機揪團：填角色 ID、等級、職業和想掛的地點（自己打字），想帶隊的可以勾「我是隊長」，送出後就會出現在清單上，大家可以依等級、職業篩選找人一起掛。</li><li>自己登記的角色會列在清單上方「我登記的角色」，按右邊的 ✕ 就能關閉登記；登記 24 小時後也會自動下架。同一個角色再登記一次會更新地點與等級。</li><li>有綁定角色的玩家，掛機清單上的名字旁會出現「💬 私訊」，點了可以直接用 Discord 找他。</li></ul>
+        </article>
+        <article class="log-item">
           <h3><time>2026/11/18</time>每日團自動合併、加入時一鍵帶入角色、項目改名</h3>
           <ul><li>在「登記揪團」送出每日團時，如果同伺服器、同出發時間已經有一張單開放了你勾的全部項目，會直接幫你加入那張單，不會再各開各的；想自己開新單，勾「我要另開新單」就好。</li><li>在揪團明細加入別人的團時，上方也有身份卡：點一下自動帶入角色 ID、等級、職業，並勾好這個團你能打的項目（副本團勾回上次的職能）。等級不夠的身份卡會變灰。</li><li>第一次登記或加入揪團時，會先請你確認自己玩的伺服器，避免選錯服跟朋友分到不同團。</li><li>每日團項目改用大家習慣的名稱：企都野外 → 企北、驚駭小蟲 → 小蟲、驚駭皇后 → 大蟲、礦山3樓 → 礦3。</li><li>Discord 群名稱更新為「懿岐玩遊戲」。</li></ul>
         </article>
@@ -872,11 +948,11 @@ button{touch-action:manipulation}
           <h3><time>2026/11/12</time>新增交易排行</h3>
           <ul><li>功能列的「交易買賣」點開後有三個選項：交易買賣、R幣匯率、交易排行。</li><li>交易排行：選伺服器與時間（近 1 日／1 週／1 個月），左邊看最多人收購、右邊看最多人販賣的道具。</li><li>點排行裡的道具，會直接到交易買賣並幫你搜尋好。</li></ul>
         </article>
+        <div class="log-older" id="log-older">
         <article class="log-item">
           <h3><time>2026/11/12</time>新增首頁、手機版功能選單</h3>
           <ul><li>新增首頁，整理網站每次更新的內容；點左上角「RO 樂園佈告欄」或「🏠 首頁」都會回到這裡。</li><li>手機版的功能列改成左上角「≡ 功能」，點一下從左側滑出選單。</li></ul>
         </article>
-        <div class="log-older" id="log-older">
         <article class="log-item">
           <h3><time>2026/11/11</time>新增綁定角色與 Discord 私訊</h3>
           <ul><li>左下角改為「⚙ DC 名稱」，點開可選「綁定角色」或「會員登出」。</li><li>綁定角色：選伺服器、輸入遊戲角色名稱即可，一個帳號最多 10 個角色。</li><li>綁定後，你的角色在廣播訊息、交易買賣出現時，名稱旁會有「💬 私訊」按鈕，其他玩家可以直接用 Discord 找你。</li><li>綁定無法核對是否為本人，交易時請自行確認對方身分。</li></ul>
@@ -925,21 +1001,21 @@ button{touch-action:manipulation}
       <span>🔐 組隊揪團功能需先登入 Discord 並加入懿岐玩遊戲伺服器，才能登記、加入與留言。</span>
       <button class="btn small" id="login-bar-btn" onclick="authAction()">Discord 登入</button>
     </div>
-  <!-- ═══ 登記 ═══ -->
-  <div class="subview" id="view-home">
-    <div class="panel">
-      <div class="panel-title"><span>冒險者登記卡<span class="srv-tag" data-srv-tag></span></span> <small id="mode-tag" class="mode-tag"></small></div>
+  <!-- ═══ 每日揪團：上方精簡的登記表單＋下方所有揪團（舊連結 #home 導到這裡） ═══ -->
+  <div class="subview" id="view-all">
+    <div class="panel reg-compact" id="reg-panel">
+      <div class="panel-title reg-fold-title" onclick="regFold()" title="點一下收合／展開登記表單"><span>📝 登記揪團<span class="srv-tag" data-srv-tag></span></span> <small><span id="mode-tag" class="mode-tag"></span> <span class="reg-fold-btn" id="reg-fold-btn">▲ 收合</span></small></div>
       <div class="panel-body">
         <div class="reg-srv" id="f-srv-row" style="display:none"></div>
         <div id="id-cards" class="id-cards" style="display:none">
-          <div class="id-cards-title">🪪 載入身份卡 <small>近 1 週報名過的角色，點一下自動帶入 ID、等級、職業、要做的事情、職能與出發時間</small></div>
+          <div class="id-cards-title" title="近 1 週報名過的角色，點一下自動帶入 ID、等級、職業、要做的事情、職能與出發時間">🪪 身份卡</div>
           <div id="id-cards-list" class="id-cards-list"></div>
         </div>
-        <div class="form-grid">
-          <div><label>角色 ID</label><input id="f-id" maxlength="24" placeholder="例：波利獵人小明"></div>
-          <div><label>角色等級</label><input id="f-lv" type="number" min="1" max="120" placeholder="1～120"></div>
-          <div><label>角色職業</label><select id="f-job" onchange="renderSkillBoxes('f')"></select></div>
-          <div>
+        <div class="form-grid reg-grid">
+          <div class="g-id"><label>角色 ID</label><input id="f-id" maxlength="24" placeholder="例：波利獵人小明"></div>
+          <div class="g-lv"><label>等級</label><input id="f-lv" type="number" min="1" max="120" placeholder="1～120"></div>
+          <div class="g-job"><label>職業</label><select id="f-job" onchange="renderSkillBoxes('f')"></select></div>
+          <div class="g-act">
             <label>要做的事情</label>
             <select id="f-act" onchange="renderSkillBoxes('f')">
               <option value="每日團">每日團（可跨等級多選項目）</option>
@@ -947,45 +1023,40 @@ button{touch-action:manipulation}
               <option value="副本團：105級奧丁">副本團：105級奧丁</option>
               <option value="副本團：115級驚駭森靈">副本團：115級驚駭森靈</option>
             </select>
+          </div>
+          <div class="g-time"><label>出發時間</label><select id="f-start" onchange="updateDailyHint()"></select></div>
+          <div class="g-btn"><button class="btn" id="submit-btn" onclick="submitReg()">送出登記</button></div>
+          <div class="full">
             <div id="f-skills-wrap" class="skills-wrap" style="display:none">
               <div class="skills-title" id="f-skills-title">副本職能 <small>依職業列出，可多選，至少勾一項；會顯示在明細供團員查看</small></div>
               <span class="skills-warn" id="f-skills-warn">請勾選正確目標</span>
               <div class="skills-list" id="f-skills"></div>
             </div>
-          </div>
-          <div class="full">
-            <label>出發時間（24 小時制）</label>
-            <div class="time-row">
-              <select id="f-start" onchange="updateDailyHint()"></select>
+            <div class="notice member" id="f-daily-hint" style="display:none"></div>
+            <div class="reg-opts">
+              <label class="chk-row"><input type="checkbox" id="f-tomorrow" onchange="fillTimeSelects();updateDailyHint()"> 預先報名明日 <small id="f-tomorrow-date"></small></label>
+              <label class="chk-row" id="f-newparty-row" title="不勾的話：同時間已有開放你所勾全部項目的每日團，會直接幫你加入那張單"><input type="checkbox" id="f-newparty"> 🆕 我要另開新單</label>
+              <label class="chk-row leader-chk" title="開單的人就是隊長。人多分出其他團時，會優先指派有勾選的人；都沒人勾則由系統隨機指派（出發時由隊長建隊、邀請成員）"><input type="checkbox" id="f-leader"> 👑 <b>願意當隊長</b></label>
+              <label class="chk-row" title="需輸入房間密碼才能加入；同出發時間的一般登記不會被併進來"><input type="checkbox" id="f-priv" onchange="togglePriv()"> 🔒 設為私人房間</label>
             </div>
-            <div class="notice member" id="f-daily-hint" style="display:none;margin-top:8px"></div>
-            <label class="chk-row"><input type="checkbox" id="f-tomorrow" onchange="fillTimeSelects();updateDailyHint()"> 預先報名明日的團 <small id="f-tomorrow-date"></small></label>
-            <label class="chk-row" id="f-newparty-row"><input type="checkbox" id="f-newparty"> 🆕 <b>我要另開新單</b> <small>不勾的話：同時間已有開放你所勾全部項目的每日團，會直接幫你加入那張單</small></label>
-            <label class="chk-row leader-chk"><input type="checkbox" id="f-leader"> 👑 <b>願意當隊長</b> <small>開單的人就是隊長。人多分出其他團時，會優先指派有勾選的人；都沒人勾則由系統隨機指派（出發時由隊長建隊、邀請成員）</small></label>
-            <label class="chk-row"><input type="checkbox" id="f-priv" onchange="togglePriv()"> 🔒 設為私人房間 <small>需輸入房間密碼才能加入；同出發時間的一般登記不會被併進來</small></label>
             <div id="f-pw-wrap" class="pw-wrap" style="display:none">
               <label>房間密碼（4 位數字）</label>
               <input id="f-pw" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="••••" autocomplete="off">
               <p class="hint">密碼只有你知道，請私下告知想邀請的隊友。系統只保存加密雜湊，網頁與 F12 都看不到密碼，之後也無法再查看，請記好。</p>
             </div>
-            <p class="hint"><b>每日團</b>：送出登記時，若同伺服器、同出發時間已有開放你所勾全部項目的單，會直接幫你加入；沒有的話（或勾了「我要另開新單」）就開一張新單，你勾的項目就是這張單開放的項目，其他人到「所有揪團」加入並從中勾選；滿 3 人成團，人多時每 12 人一團、依職業與項目平均分配。<b>副本團</b>：同伺服器、同目標、同出發時間的人自動併成一團，59~90 級與 115 級驚駭森靈滿 3 人成團（不限職業、全員一團）、105 級奧丁依職能名額成團。揪團依左側選的伺服器分開，只有同伺服器的人會在同一團。出發前 10 分鐘機器人會私訊名單與語音頻道，到了出發時間揪團就關閉。</p>
+            <details class="reg-rules">
+              <summary>📖 規則說明</summary>
+              <p class="hint"><b>每日團</b>：送出登記時，若同伺服器、同出發時間已有開放你所勾全部項目的單，會直接幫你加入；沒有的話（或勾了「我要另開新單」）就開一張新單，你勾的項目就是這張單開放的項目，其他人在下方清單加入並從中勾選；滿 3 人成團，人多時每 12 人一團、依職業與項目平均分配。<b>副本團</b>：同伺服器、同目標、同出發時間的人自動併成一團，59~90 級與 115 級驚駭森靈滿 3 人成團（不限職業、全員一團）、105 級奧丁依職能名額成團。揪團依左側選的伺服器分開，只有同伺服器的人會在同一團。出發前 10 分鐘機器人會私訊名單與語音頻道，到了出發時間揪團就關閉。</p>
+              <p class="hint"><b>願意當隊長</b>：開單的人就是隊長；人多分出其他團時，會優先指派有勾選的人，都沒人勾則由系統隨機指派。<b>私人房間</b>：需輸入 4 位數密碼才能加入，同出發時間的一般登記不會被併進來。</p>
+            </details>
           </div>
-          <div class="full"><button class="btn" id="submit-btn" onclick="submitReg()">送出登記</button></div>
         </div>
       </div>
     </div>
 
-  </div>
-
-  <!-- ═══ 所有揪團 ═══ -->
-  <div class="subview" id="view-all">
     <div class="panel">
-      <div class="panel-title"><span><span class="day-word">今日</span>揪團<span class="srv-tag" data-srv-tag></span></span> <small>時間由近到遠，已關閉的排在最後</small></div>
-      <div class="panel-body" style="padding:14px 18px">
-        <div class="day-tabs"><button class="day-tab" data-day="0" onclick="setViewDay(0)">今日</button><button class="day-tab" data-day="1" onclick="setViewDay(1)">明日</button></div>
-        <input id="search-q" placeholder="🔍 輸入揪團編號、目標或細項搜尋，例：0421、副本、每日、崑崙、龍洞、研1、研3、奧丁、森靈" oninput="renderAll()">
-        <p class="hint">依出發時間由近到遠排列，同時間人多的排前面。</p>
-      </div>
+      <!-- 今日／明日切換與搜尋框已暫時移除（2026-12-19）；相關程式（setViewDay、search-q）仍保留，加回 HTML 即可恢復 -->
+      <div class="panel-title"><span><span class="day-word">今日</span>揪團<span class="srv-tag" data-srv-tag></span></span> <small>依出發時間由近到遠，同時間人多的排前面，已關閉的排在最後</small></div>
     </div>
     <div id="all-cards" class="cards"></div>
     <div id="all-empty" class="empty" style="display:none">目前佈告欄上沒有揪團，快去登記第一張吧！</div>
@@ -997,6 +1068,39 @@ button{touch-action:manipulation}
     </div>
   </div>
 
+
+  <!-- ═══ 掛機揪團：登記想去哪裡掛機，下方清單可依等級、職業篩選（佈告性質，不分團、不通知） ═══ -->
+  <div class="subview" id="view-idle">
+    <div class="panel reg-compact">
+      <div class="panel-title"><span>💤 登記掛機<span class="srv-tag" data-srv-tag></span></span> <small id="idle-ttl-tag">登記 24 小時後自動下架</small></div>
+      <div class="panel-body">
+        <div class="form-grid idle-grid">
+          <div class="g-id"><label>角色 ID</label><input id="i-id" maxlength="24" placeholder="例：波利獵人小明"></div>
+          <div class="g-lv"><label>等級</label><input id="i-lv" type="number" min="1" max="120" placeholder="1～120"></div>
+          <div class="g-job"><label>職業</label><select id="i-job"></select></div>
+          <div class="g-place"><label>想掛的地點</label><input id="i-place" maxlength="30" placeholder="自由填寫，例：鐘塔 3F、時計塔地下 2F"></div>
+          <div class="g-btn"><button class="btn" id="idle-submit" onclick="idleSubmit()">登記掛機</button></div>
+          <div class="full reg-opts">
+            <label class="chk-row leader-chk"><input type="checkbox" id="i-leader"> 👑 <b>我是隊長</b></label>
+            <small class="hint" style="margin:0">同一個角色再登記一次會更新內容；<a href="#bind">綁定角色</a>後，清單上你的名字旁會出現「💬 私訊」，其他玩家可以直接用 Discord 找你。</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>💤 掛機揪團<span class="srv-tag" data-srv-tag></span></span> <small id="idle-count"></small></div>
+      <div class="panel-body" style="padding:12px 14px 14px">
+        <div id="idle-mine" class="idle-mine" style="display:none"></div>
+        <div class="idle-filter">
+          <label>等級 <input id="idle-lv-min" type="number" min="1" max="120" placeholder="最低" oninput="idleRender()"> ～ <input id="idle-lv-max" type="number" min="1" max="120" placeholder="最高" oninput="idleRender()"></label>
+          <label>職業 <select id="idle-job-f" onchange="idleRender()"></select></label>
+          <button class="btn blue small" id="idle-clear-f" onclick="idleClearFilter()" style="display:none">清除篩選</button>
+        </div>
+        <div id="idle-list" class="idle-list"></div>
+        <div id="idle-empty" class="empty" style="display:none;padding:26px 10px;font-size:14px"></div>
+      </div>
+    </div>
+  </div>
   </section>
 
   <!-- ═══ 廣播訊息（不需登入） ═══ -->
@@ -1470,7 +1574,7 @@ function updateNavMine(){
   if(!mvpOk && currentView==="mvp") showView("index");
   else if(mvpOk && PENDING_VIEW==="mvp"){ PENDING_VIEW = null; showView("mvp"); }
   // 登入狀態改變後，正在看的廣播／MVP 頁重新載入（例如登出後要顯示登入提示、登入後要抓資料）
-  if(currentView==="bc") bcEnter(); if(currentView==="mvp") mvpEnter(); if(currentView==="trade") tradeEnter(); if(currentView==="bind") bindEnter(); if(currentView==="bc" || currentView==="trade" || currentView==="all") dmLoad(); if(currentView==="all") lfgEnter();
+  if(currentView==="bc") bcEnter(); if(currentView==="mvp") mvpEnter(); if(currentView==="trade") tradeEnter(); if(currentView==="bind") bindEnter(); if(currentView==="bc" || currentView==="trade" || currentView==="all" || currentView==="idle") dmLoad(); if(currentView==="all") lfgEnter(); if(currentView==="idle") idleLoad();
   // 組隊揪團頁最上方的登入提示列（未登入／未加入伺服器時顯示）
   const bar = $("login-bar");
   if(bar){
@@ -1671,7 +1775,7 @@ const store = {
 let REGS = [];          // 所有登記
 let PARTIES = [];       // 演算後的揪團
 const ROOM_PW = new Map();   // 本次瀏覽已通過驗證的私人房間密碼（房間 ID → 密碼；只存在記憶體，供加入時附上讓伺服器再驗一次）
-let currentView = "home";
+let currentView = "index";
 let openPartyId = null;
 // 「我的」判定：伺服器依 Discord 帳號在每筆登記標上 mine 旗標（單機模式則本機登記皆為 mine）
 const myNames = () => new Set(REGS.filter(r=>r.mine && !r.removed).map(r=>r.charId));
@@ -1869,7 +1973,7 @@ function splitCluster(act, members, t, dateStr, removedRegs, room, party, server
 
 /* ─── 畫面 ─── */
 // 頁面結構：頂層「組隊揪團」（含登記／我的／所有三個分頁，需登入 Discord）與「廣播訊息」（不需登入）
-const PARTY_VIEWS = ["home","all"];   // 登記揪團／所有揪團（「我的揪團」已移除，舊連結 #mine 導到所有揪團）
+const PARTY_VIEWS = ["all","idle"];   // 每日揪團（上方登記表單＋所有揪團）／掛機揪團；舊連結 #home（登記揪團）、#mine（我的揪團）導到每日揪團
 function showView(v){
   // 交易買賣：#trade（列表）或 #trade/item/{item_id}（道具頁）
   let tradeItem = null;
@@ -1879,8 +1983,8 @@ function showView(v){
   let evMonth = null;
   const em = /^events(?:\/(\d{4}-\d{2}))?$/.exec(v||"");
   if(em){ evMonth = em[1] || null; v = "events"; }
-  if(v==="mine") v = "all";
-  if(!PARTY_VIEWS.includes(v) && v!=="bc" && v!=="mvp" && v!=="trade" && v!=="events" && v!=="coupon" && v!=="bind") v = "index";   // 預設／無效網址 → 首頁（#home 仍是登記揪團）
+  if(v==="mine" || v==="home") v = "all";
+  if(!PARTY_VIEWS.includes(v) && v!=="bc" && v!=="mvp" && v!=="trade" && v!=="events" && v!=="coupon" && v!=="bind") v = "index";   // 預設／無效網址 → 首頁
   if(v==="mvp" && !mvpVisible()) v = "index";   // 沒有權限（或尚未載入登入狀態）→ 回首頁
   currentView = v;
   const inParty = PARTY_VIEWS.includes(v);
@@ -1906,14 +2010,15 @@ function showView(v){
     $("view-"+x).classList.toggle("show", x===v);
     $("nav-"+x).classList.toggle("active", x===v);
   });
-  if(v==="all"){ renderAll(); lfgEnter(); } else lfgLeave();
+  if(v==="all"){ renderAll(); lfgEnter(); updateDailyHint(); } else lfgLeave();
+  if(v==="idle") idleEnter(); else idleLeave();
   if(v==="bc") bcEnter(); else bcLeave();
   if(v==="mvp") mvpEnter(); else mvpLeave();
   if(v==="trade") tradeEnter(tradeItem); else tradeLeave();
   if(v==="events") evEnter(evMonth); else evLeave();
   if(v==="coupon") cpEnter(); else cpLeave();
   if(v==="bind") bindEnter();
-  if(v==="bc" || v==="trade" || v==="all") dmLoad();
+  if(v==="bc" || v==="trade" || v==="all" || v==="idle") dmLoad();
   // 網址 hash 記住目前頁面，重新整理／返回鍵都能回到同一頁
   const hash = (v==="trade" && tradeItem) ? (typeof tradeItem==="string" ? "#trade/"+tradeItem : "#trade/item/"+tradeItem) : (v==="events" ? "#events/"+EV.ym : "#"+v);
   if(location.hash !== hash) history.replaceState(null, "", hash);
@@ -1921,7 +2026,7 @@ function showView(v){
   window.scrollTo({top:0});
 }
 // Google Analytics：每次切換頁面送一次 page_view（虛擬路徑 /home、/mine、/all、/bc、/mvp）；GA 未載入（被擋）時靜默
-const PAGE_TITLES = { index:"首頁", home:"登記揪團", all:"所有揪團", bc:"廣播訊息", mvp:"MVP 資訊", trade:"交易買賣", events:"活動日程", coupon:"序號領取", bind:"綁定角色" };
+const PAGE_TITLES = { index:"首頁", all:"每日揪團", idle:"掛機揪團", bc:"廣播訊息", mvp:"MVP 資訊", trade:"交易買賣", events:"活動日程", coupon:"序號領取", bind:"綁定角色" };
 function trackPage(v){
   try{ if(typeof gtag === "function") gtag("event", "page_view", { page_title: "RO 樂園佈告欄｜"+(PAGE_TITLES[v]||v), page_path: "/"+v, page_location: location.origin + "/#" + v }); }catch(e){}
 }
@@ -2531,13 +2636,13 @@ async function submitReg(){
   if(!added) return;
   const joinedNum = added.joined || "";   // 每日團自動加入了既有的單
   $("f-pw").value=""; $("f-priv").checked=false; $("f-newparty").checked=false; togglePriv(); $("f-leader").checked = false;
-  if(forTomorrow && VIEW_DAY!==1) VIEW_DAY = 1; else if(!forTomorrow && VIEW_DAY!==0) VIEW_DAY = 0;   // 切到登記的那一天
+  if(VIEW_DAY!==0) VIEW_DAY = 0;   // 今日／明日切換已暫時移除：清單固定顯示今日（預先報名明日的團明天才會出現在清單）
   syncDayTabs();
   await refresh(); loadIdCards();
   try{ gtag("event", "party_register", { activity: $("f-act").value, priv: priv ? "yes" : "no", auto_join: joinedNum ? "yes" : "no" }); }catch(e){}
   toast(priv ? "已建立私人房間！請把 4 位數密碼私下告知隊友"
-    : joinedNum ? `同時間已有開放這些項目的每日團，已幫你加入 #${joinedNum}（你的團會排在「所有揪團」最前面）`
-    : (forTomorrow ? "已預先登記明日的揪團！可到「所有揪團」切到明日查看" : "登記完成！可到「所有揪團」查看進度（你的團會排在最前面）"));
+    : joinedNum ? `同時間已有開放這些項目的每日團，已幫你加入 #${joinedNum}（你的團會排在下方清單最前面）`
+    : (forTomorrow ? "已預先登記明日的揪團！明天會出現在清單上" : "登記完成！你的團會排在下方清單最前面"));
   $("f-id").value=$("f-lv").value="";
   document.querySelectorAll('input[name="f-skill"]').forEach(el=>{ el.checked=false; });
 }
@@ -2860,7 +2965,8 @@ function serverReload(){
   if(currentView==="bc") bcEnter();
   else if(currentView==="trade") tradeEnter(TRADE.itemId);
   else if(currentView==="mvp") mvpEnter();
-  DM.map = {}; DM.server = null; if(currentView==="bc" || currentView==="trade" || currentView==="all") dmLoad(true);
+  DM.map = {}; DM.server = null; if(currentView==="bc" || currentView==="trade" || currentView==="all" || currentView==="idle") dmLoad(true);
+  IDLE.items = []; IDLE.server = null; if(currentView==="idle") idleLoad();
   LFG.items = []; LFG.loaded = false; if(currentView==="all") lfgEnter();
   // 組隊揪團：清掉舊伺服器的揪團、關掉開著的明細，重新載入；身份卡改列新伺服器的角色
   closeModal(); REGS = []; PARTIES = [];
@@ -3321,6 +3427,7 @@ function dmRefreshViews(){
   if(currentView==="bc" && typeof bcRender==="function") bcRender();
   if(currentView==="trade"){ if(TRADE.itemId) tradeItemRender(); else tradeRender(); }
   if(currentView==="all") lfgRender();
+  if(currentView==="idle") idleRender();
 }
 // 發話者名稱旁的私訊按鈕（沒綁定就回空字串）
 function dmBtn(name){
@@ -3663,6 +3770,132 @@ function evDocClick(ev){ if(EV.pop && !EV.pop.contains(ev.target) && !(ev.target
 function evClosePop(){ if(EV.pop){ EV.pop.remove(); EV.pop = null; } document.removeEventListener("click", evDocClick); }
 window.addEventListener("resize", ()=>{ if(currentView==="events") evClosePop(); });
 
+/* ─── 每日揪團上方的登記表單：可收合（記在本瀏覽器；沒設定過時手機預設收合，讓揪團清單一進來就看得到） ─── */
+const REG_FOLD_KEY = "ro_reg_fold";
+function regFold(force){
+  const p = $("reg-panel"); if(!p) return;
+  const fold = force===undefined ? !p.classList.contains("folded") : !!force;
+  p.classList.toggle("folded", fold);
+  $("reg-fold-btn").textContent = fold ? "▼ 展開登記" : "▲ 收合";
+  if(force===undefined){ try{ localStorage.setItem(REG_FOLD_KEY, fold ? "1" : "0"); }catch(e){} }
+}
+function regFoldInit(){
+  let v = null; try{ v = localStorage.getItem(REG_FOLD_KEY); }catch(e){}
+  regFold(v===null ? window.matchMedia("(max-width:720px)").matches : v==="1");
+}
+
+/* ─── 掛機揪團 ───
+   資料：GET /api/idles?server=（不需登入；有登入時本人的登記帶 mine）、POST 新增／更新、DELETE ?id= 關閉。
+   佈告性質：不分團、不通知；登記 24 小時（伺服器回傳 ttlHours）後自動下架。單機模式存在本瀏覽器（ro-idles）。
+   綁定角色的玩家，名稱旁會出現 Discord 私訊按鈕（沿用 DM 對照表 dmBtn）。 */
+const IDLE = { items:[], server:null, loading:false, timer:null, ttlHours:24 };
+const IDLE_POLL_MS = 60000, IDLE_LOCAL_KEY = "ro-idles";
+function idleEnter(){
+  idleRender(); idleLoad();
+  clearInterval(IDLE.timer); IDLE.timer = setInterval(()=>{ if(!document.hidden) idleLoad(); }, IDLE_POLL_MS);
+}
+function idleLeave(){ clearInterval(IDLE.timer); IDLE.timer = null; }
+function idleLocalAll(){ try{ return JSON.parse(localStorage.getItem(IDLE_LOCAL_KEY)||"[]"); }catch(e){ return []; } }
+function idleLocalSave(list){ try{ localStorage.setItem(IDLE_LOCAL_KEY, JSON.stringify(list)); }catch(e){} }
+function idleLocalList(){
+  const cut = Date.now() - IDLE.ttlHours*3600e3, srv = SRV.cur || "";
+  return idleLocalAll().filter(x=> x.ts > cut && x.server === srv).sort((a,b)=> b.ts - a.ts);
+}
+async function idleLoad(){
+  const server = SRV.cur || "";
+  if(!store.online){ IDLE.items = idleLocalList(); IDLE.server = server; idleRender(); return; }
+  if(IDLE.loading) return;
+  IDLE.loading = true;
+  try{
+    const r = await fetch(API+"/idles?server="+encodeURIComponent(server));
+    if(r.ok){ const d = await r.json(); if(server===(SRV.cur||"")){ IDLE.items = d.items||[]; IDLE.ttlHours = d.ttlHours||24; IDLE.server = server; } }
+  }catch(e){}
+  IDLE.loading = false;
+  if(currentView==="idle") idleRender();
+}
+function idleFilterVals(){
+  const min = parseInt($("idle-lv-min").value, 10), max = parseInt($("idle-lv-max").value, 10);
+  return { min: isNaN(min) ? 0 : min, max: isNaN(max) ? 999 : max, job: $("idle-job-f").value };
+}
+function idleClearFilter(){ $("idle-lv-min").value = ""; $("idle-lv-max").value = ""; $("idle-job-f").value = ""; idleRender(); }
+function idleRowHTML(x, closable){
+  const lead = x.leader ? `<span class="idle-lead">👑 隊長</span>` : "";
+  const x_ = closable ? `<button class="idle-x" onclick="idleClose(${Number(x.id)||0})" title="關閉這筆掛機登記" aria-label="關閉「${esc(x.charId)}」的掛機登記">✕</button>` : "";
+  return `<div class="idle-row${x.mine?" mine":""}">
+    <span class="idle-lv">Lv ${esc(x.level)}</span>
+    <span class="idle-job">${esc(x.job)}</span>
+    <span class="idle-name"><b>${esc(x.charId)}</b>${lead}${dmBtn(x.charId)}</span>
+    <span class="idle-place">📍 ${esc(x.place)}</span>
+    <span class="idle-time" title="登記於 ${esc(new Date(x.ts).toLocaleString("zh-TW",{hour12:false}))}">${tradeRel(Math.floor(x.ts/1000))}</span>${x_}
+  </div>`;
+}
+function idleRender(){
+  if(!$("idle-list")) return;
+  const tag = $("idle-ttl-tag"); if(tag) tag.textContent = "登記 "+IDLE.ttlHours+" 小時後自動下架";
+  const items = IDLE.server===(SRV.cur||"") ? IDLE.items : [];
+  // 我登記的角色（上方，可按 ✕ 關閉）
+  const mine = items.filter(x=>x.mine), mbox = $("idle-mine");
+  mbox.innerHTML = mine.length ? `<div class="idle-mine-title">🙋 我登記的角色 <small>按 ✕ 關閉登記</small></div><div class="idle-list">${mine.map(x=>idleRowHTML(x, true)).join("")}</div>` : "";
+  mbox.style.display = mine.length ? "" : "none";
+  // 清單（含篩選）
+  const f = idleFilterVals();
+  const filtering = f.min > 0 || f.max < 999 || !!f.job;
+  $("idle-clear-f").style.display = filtering ? "" : "none";
+  const shown = items.filter(x=> x.level >= f.min && x.level <= f.max && (!f.job || x.job===f.job));
+  $("idle-list").innerHTML = shown.map(x=>idleRowHTML(x, false)).join("");
+  $("idle-count").textContent = items.length ? (filtering ? `符合 ${shown.length} 人／共 ${items.length} 人` : `共 ${items.length} 人`) : "";
+  const empty = $("idle-empty");
+  empty.style.display = shown.length ? "none" : "block";
+  empty.textContent = items.length ? "沒有符合篩選條件的玩家，試著放寬等級或職業" : "目前還沒有人登記掛機，快來登記第一個吧！";
+}
+async function idleSubmit(){
+  if(!requireLogin()) return;
+  const charId = $("i-id").value.trim(), lvS = $("i-lv").value.trim(), job = $("i-job").value, place = $("i-place").value.trim().replace(/\s+/g," "), leader = $("i-leader").checked;
+  const level = Number(lvS);
+  if(!charId || !lvS || !job) return toast("請完整填寫角色 ID、等級與職業");
+  if(!Number.isInteger(level) || level < 1 || level > 120) return toast("角色等級須為 1～120");
+  if(!place) return toast("請填寫想掛機的地點");
+  if(store.online && !SRV.cur) return toast("伺服器清單暫時無法讀取，暫時無法登記，請稍後重新整理頁面");
+  if(!(await ensureServerConfirmed())) return;   // 第一次登記：先確認伺服器（可能在視窗裡改選）
+  const body = { server: SRV.cur || "", charId, level, job, place, leader };
+  let updated = false;
+  if(store.online){
+    try{
+      const r = await fetch(API+"/idles", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+      const d = await r.json();
+      if(r.status===401){ toast(d.error||"請先登入 Discord"); USER=null; loadUser(); return; }
+      if(!r.ok) return toast(d.error||"登記失敗");
+      if(body.server===(SRV.cur||"")){ IDLE.items = d.items||[]; IDLE.ttlHours = d.ttlHours||IDLE.ttlHours; IDLE.server = body.server; }
+      updated = !!d.updated;
+    }catch(e){ return toast("連線失敗，請稍後再試"); }
+  }else{
+    // 單機模式：同伺服器同角色只留一筆（再登記＝更新）
+    const list = idleLocalAll().filter(x=> x.ts > Date.now() - IDLE.ttlHours*3600e3);
+    const same = list.find(x=> x.server===body.server && x.charId===charId);
+    if(same){ Object.assign(same, body, { ts: Date.now() }); updated = true; }
+    else list.push({ ...body, id: Date.now(), ts: Date.now(), mine: true });
+    idleLocalSave(list); IDLE.items = idleLocalList(); IDLE.server = body.server;
+  }
+  $("i-place").value = ""; $("i-leader").checked = false;
+  idleRender();
+  try{ gtag("event", "idle_register", { leader: leader ? "yes" : "no" }); }catch(e){}
+  toast(updated ? "已更新「"+charId+"」的掛機登記" : "登記完成！其他玩家可以在下方清單看到你");
+}
+async function idleClose(id){
+  if(!id) return;
+  if(store.online){
+    try{
+      const r = await fetch(API+"/idles?id="+id, {method:"DELETE"});
+      if(!r.ok){ const d = await r.json().catch(()=>({})); return toast(d.error||"關閉失敗"); }
+    }catch(e){ return toast("連線失敗，請稍後再試"); }
+    IDLE.items = IDLE.items.filter(x=> x.id !== id);
+  }else{
+    idleLocalSave(idleLocalAll().filter(x=> x.id !== id)); IDLE.items = idleLocalList();
+  }
+  idleRender();
+  toast("已關閉這筆掛機登記");
+}
+
 /* ─── 初始化與輪詢 ─── */
 function fillTimeSelects(){
   // 出發時間：30 分為單位。今日只列出「現在（向上取到 30 分）」之後的時間；勾「預先報名明日」則開放 00:00～23:30
@@ -3733,7 +3966,7 @@ async function refresh(){
   REGS = regs;
   PARTIES = buildParties(REGS, viewDate());
   if(currentView==="all") renderAll();
-  if(currentView==="home") updateDailyHint();
+  if(currentView==="all") updateDailyHint();
   if(openPartyId && $("overlay").classList.contains("show")){
     const still = PARTIES.find(x=>x.id===openPartyId);
     if(still) updateDetail(still);
@@ -3741,6 +3974,9 @@ async function refresh(){
 }
 (async function init(){
   $("f-job").innerHTML = JOBS.map(j=>`<option value="${j}">${j}</option>`).join("");
+  $("i-job").innerHTML = $("f-job").innerHTML;
+  regFoldInit();
+  $("idle-job-f").innerHTML = `<option value="">全部職業</option>` + $("f-job").innerHTML;
   renderSkillBoxes("f");
   fillTimeSelects();
   setInterval(fillTimeSelects, 60000); // 每分鐘刷新，移除已過去的出發時間
@@ -3763,6 +3999,7 @@ async function refresh(){
   $("mode-tag").textContent = store.online ? (USER ? "共用模式｜已登入" : "共用模式｜未登入") : "單機模式（僅本瀏覽器）";
   serverRenderChips();          // 知道是共用／單機模式後，更新登記表單的伺服器提示
   updateNavMine();
+  if(currentView==="idle") idleLoad();   // 進站就在掛機揪團：確定共用／單機模式後再載一次
   setInterval(refresh, POLL_MS);
 })();
 </script>
