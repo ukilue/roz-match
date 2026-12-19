@@ -3,20 +3,21 @@
 //   POST   body { server, charId, level, job, place, leader } → 新增（需登入＋公會伺服器成員）；
 //          同帳號、同伺服器、同角色 ID 已有登記時改為更新（不會重複出現）
 //   DELETE ?id= → 關閉本人的登記
-// 登記 IDLE_TTL_HOURS 小時後自動下架：查詢時過濾，新增時順手刪除過期資料。查詢絕不回傳 discordId。
+// 自動下架（2026-12-19 起暫停）：IDLE_TTL_HOURS = 0 表示登記不會過期，只有本人按關閉才會消失。
+// 改成大於 0 的小時數即恢復：查詢時過濾，新增時順手刪除過期資料。查詢絕不回傳 discordId。
 import { getSession, json, needLogin, needMember } from "./_auth.js";
 
-export const IDLE_TTL_HOURS = 24;     // 登記保留時間（要改長短只改這裡）
+export const IDLE_TTL_HOURS = 0;      // 登記保留小時數；0＝不自動下架（要恢復或改長短只改這裡）
 export const MAX_IDLES = 5;           // 每個帳號同時最多幾筆登記
 const JOBS = ["騎士","十字軍","巫師","賢者","鐵匠","鍊金","刺客","流氓","祭司","武僧","獵人","詩人","舞孃","忍者","槍手"];
 const NAME_MAX = 24, PLACE_MAX = 30;
-const ttlMs = () => IDLE_TTL_HOURS * 3600e3;
+const cutoff = (now) => IDLE_TTL_HOURS > 0 ? now - IDLE_TTL_HOURS * 3600e3 : 0;   // 早於這個時間的登記視為過期；0＝全部有效
 const bad = (msg, status = 400) => json({ error: msg }, status);
 
 const listOf = async (env, server, userId) => {
   const { results } = await env.DB
     .prepare("SELECT id, discordId, charId, level, job, place, leader, ts FROM idles WHERE server = ? AND ts > ? ORDER BY ts DESC LIMIT 500")
-    .bind(server, Date.now() - ttlMs()).all();
+    .bind(server, cutoff(Date.now())).all();
   return results.map(({ discordId, ...r }) => ({ ...r, leader: !!r.leader, mine: !!(userId && discordId === userId) }));
 };
 
@@ -47,7 +48,7 @@ export async function onRequestPost({ request, env }) {
   const exists = await env.DB.prepare("SELECT 1 AS ok FROM broadcasts WHERE server = ? LIMIT 1").bind(server).first();
   if (!exists) return bad("找不到這個伺服器");
   const now = Date.now();
-  await env.DB.prepare("DELETE FROM idles WHERE ts <= ?").bind(now - ttlMs()).run();   // 順手清除過期登記
+  if (IDLE_TTL_HOURS > 0) await env.DB.prepare("DELETE FROM idles WHERE ts <= ?").bind(cutoff(now)).run();   // 順手清除過期登記
   const same = await env.DB.prepare("SELECT id FROM idles WHERE discordId = ? AND server = ? AND charId = ?").bind(user.id, server, charId).first();
   if (same) {
     await env.DB.prepare("UPDATE idles SET level = ?, job = ?, place = ?, leader = ?, ts = ? WHERE id = ?").bind(level, job, place, leader, now, same.id).run();

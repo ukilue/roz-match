@@ -59,10 +59,20 @@ assert.equal((await get(A)).items.length, 1); assert.equal((await get(A, SRV2)).
 // 每帳號上限
 for (let i = 1; i < MAX_IDLES; i++) assert.equal((await post(A, { charId: "分身" + i })).status, 200);
 assert.match((await post(A, { charId: "爆量" })).error, /最多/);
-// 過期的不列出，新增時順手刪除
-sqlite.prepare("UPDATE idles SET ts = ? WHERE charId = ?").run(Date.now() - IDLE_TTL_HOURS * 3600e3 - 1000, "分身1");
-assert.ok(!(await get(A)).items.some(x => x.charId === "分身1"), "過期的不列出");
-assert.equal((await post(A, { charId: "補位" })).status, 200, "過期的不佔名額");
+if (IDLE_TTL_HOURS > 0) {
+  // 有設保留時間：過期的不列出，新增時順手刪除
+  sqlite.prepare("UPDATE idles SET ts = ? WHERE charId = ?").run(Date.now() - IDLE_TTL_HOURS * 3600e3 - 1000, "分身1");
+  assert.ok(!(await get(A)).items.some(x => x.charId === "分身1"), "過期的不列出");
+  assert.equal((await post(A, { charId: "補位" })).status, 200, "過期的不佔名額");
+} else {
+  // 不自動下架（IDLE_TTL_HOURS = 0）：再舊的登記都還在、仍佔名額，本人關閉後才空出來
+  sqlite.prepare("UPDATE idles SET ts = ? WHERE charId = ?").run(Date.now() - 30 * 86400e3, "分身1");
+  assert.ok((await get(A)).items.some(x => x.charId === "分身1"), "不自動下架：30 天前的登記仍列出");
+  assert.match((await post(A, { charId: "補位" })).error, /最多/, "舊登記仍佔名額");
+  assert.ok(sqlite.prepare("SELECT 1 FROM idles WHERE charId = ?").get("分身1"), "新增時不會刪掉舊登記");
+  assert.equal(await del(A, (await get(A)).items.find(x => x.charId === "分身1").id), 200);
+  assert.equal((await post(A, { charId: "補位" })).status, 200, "關閉一筆後可再登記");
+}
 // 關閉：只能關自己的
 const mineId = (await get(A)).items.find(x => x.charId === "補位").id;
 assert.equal(await del(B, mineId), 200); assert.ok((await get(A)).items.some(x => x.id === mineId), "別人關不掉");

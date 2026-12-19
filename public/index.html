@@ -929,6 +929,10 @@ button{touch-action:manipulation}
       <div class="panel-title"><span>📋 更新紀錄</span> <small>網站每次更新的內容，最新的在最上面</small></div>
       <div class="panel-body log-list" style="padding:6px 18px 16px">
         <article class="log-item">
+          <h3><time>2026/12/19</time>掛機揪團暫時不會自動下架</h3>
+          <ul><li>掛機揪團的登記原本 24 小時後會自動下架，現在先取消：登記後會一直留在清單上。</li><li>不掛了、或換地方不找人了，請到清單上方「我登記的角色」按 ✕ 關閉登記。</li><li>每個帳號同時最多還是 5 個角色；同一個角色再登記一次會更新地點與等級。</li></ul>
+        </article>
+        <article class="log-item">
           <h3><time>2026/12/19</time>新增死塔、古城副本、槍手，廣播揪團找組</h3>
           <ul><li>每日團新增 110 級項目「死塔」。死塔、研3、大蟲（和原本的研1、研2）標示為較困難，勾選時會提醒建議進 Discord 語音。</li><li>新增副本團「110級古城副本」：角色需 110 級以上，不限職業，登記時一樣要勾職能；同時間的人併成一團，滿 3 人成團（規則和驚駭森靈相同）。</li><li>職業新增「槍手」，副本職能為「打手」；105 級奧丁的打手名額也算槍手。</li><li>每日揪團下方的「遊戲內廣播的揪團」改名「廣播揪團找組」，只列出有提到每日、副本、塔台、死塔、礦3、礦三、研的喊話。</li><li>掛機揪團下方也新增「廣播揪團找組」，列出有提到死掛、原分、A、B、仲介、效率、缺人、掛機、久掛的喊話，一樣可以一鍵複製對方名稱。</li></ul>
         </article>
@@ -944,11 +948,11 @@ button{touch-action:manipulation}
           <h3><time>2026/11/18</time>伺服器選單移到功能列、揪團分伺服器、新增驚駭森靈副本</h3>
           <ul><li>伺服器改在左側功能列的下拉選單切換（手機在「≡ 功能」裡，頂端也會顯示目前的伺服器）。選一次全站通用，各頁面不再各自切換。</li><li>組隊揪團也分伺服器了：登記時會登記到目前選的伺服器，「所有揪團」只列出這個伺服器的團，只有同伺服器的人會被分在同一團。</li><li>改版前就登記的團會標示「舊登記・未分伺服器」，每個伺服器都看得到、可以照常加入，最晚明天就會自然結束。</li><li>新增副本團「115級驚駭森靈」：角色需 115 級以上，不限職業，登記時一樣要勾職能；同時間的人併成一團，滿 3 人成團。</li><li>機器人的新揪團公告、出發私訊和語音房名稱都會標示伺服器；新揪團公告不再 tag 身份組。</li></ul>
         </article>
+        <div class="log-older" id="log-older">
         <article class="log-item">
           <h3><time>2026/11/17</time>每日團改版、所有揪團加入遊戲廣播</h3>
           <ul><li>每日團可以跨等級多選項目：登記時勾選要打的項目（例如朱諾＋研3），送出就是開一張新單，你就是隊長。</li><li>加入別人的每日團時，從隊長開放的項目裡勾自己要打的；角色等級要達到所勾項目的等級。</li><li>新增項目：110 級「驚駭小蟲」、115 級「驚駭皇后」。</li><li>「願意當隊長」改為預設不勾。開單的人固定是隊長；人多分出其他團時優先指派有勾選的人，都沒人勾則由系統隨機指派。</li><li>所有揪團下方新增「遊戲內廣播的揪團」：列出最近 1 小時有人在遊戲裡喊的團，可一鍵複製對方名稱回遊戲密他（非本站登記，僅供參考）。</li><li>你已加入的團會標示「✔ 已加入」並排在最前面；「我的揪團」分頁已移除。</li><li>功能列的「組隊揪團」點開後可選「登記揪團」或「所有揪團」。</li></ul>
         </article>
-        <div class="log-older" id="log-older">
         <article class="log-item">
           <h3><time>2026/11/12</time>新增交易排行</h3>
           <ul><li>功能列的「交易買賣」點開後有三個選項：交易買賣、R幣匯率、交易排行。</li><li>交易排行：選伺服器與時間（近 1 日／1 週／1 個月），左邊看最多人收購、右邊看最多人販賣的道具。</li><li>點排行裡的道具，會直接到交易買賣並幫你搜尋好。</li></ul>
@@ -1077,7 +1081,7 @@ button{touch-action:manipulation}
   <!-- ═══ 掛機揪團：登記想去哪裡掛機，下方清單可依等級、職業篩選（佈告性質，不分團、不通知） ═══ -->
   <div class="subview" id="view-idle">
     <div class="panel reg-compact">
-      <div class="panel-title"><span>💤 登記掛機<span class="srv-tag" data-srv-tag></span></span> <small id="idle-ttl-tag">登記 24 小時後自動下架</small></div>
+      <div class="panel-title"><span>💤 登記掛機<span class="srv-tag" data-srv-tag></span></span> <small id="idle-ttl-tag">登記會一直顯示，不掛了請按 ✕ 關閉</small></div>
       <div class="panel-body">
         <div class="form-grid idle-grid">
           <div class="g-id"><label>角色 ID</label><input id="i-id" maxlength="24" placeholder="例：波利獵人小明"></div>
@@ -3803,10 +3807,11 @@ function regFoldInit(){
 
 /* ─── 掛機揪團 ───
    資料：GET /api/idles?server=（不需登入；有登入時本人的登記帶 mine）、POST 新增／更新、DELETE ?id= 關閉。
-   佈告性質：不分團、不通知；登記 24 小時（伺服器回傳 ttlHours）後自動下架。單機模式存在本瀏覽器（ro-idles）。
+   佈告性質：不分團、不通知；伺服器回傳 ttlHours＝幾小時後自動下架，0＝不自動下架（2026-12-19 起暫停下架）。單機模式存在本瀏覽器（ro-idles）。
    綁定角色的玩家，名稱旁會出現 Discord 私訊按鈕（沿用 DM 對照表 dmBtn）。 */
-const IDLE = { items:[], server:null, loading:false, timer:null, ttlHours:24 };
+const IDLE = { items:[], server:null, loading:false, timer:null, ttlHours:0 };
 const IDLE_POLL_MS = 60000, IDLE_LOCAL_KEY = "ro-idles";
+const idleCut = ()=> IDLE.ttlHours > 0 ? Date.now() - IDLE.ttlHours*3600e3 : 0;   // 早於這個時間的登記視為過期；0＝全部有效
 function idleEnter(){
   idleRender(); idleLoad();
   clearInterval(IDLE.timer); IDLE.timer = setInterval(()=>{ if(!document.hidden) idleLoad(); }, IDLE_POLL_MS);
@@ -3815,7 +3820,7 @@ function idleLeave(){ clearInterval(IDLE.timer); IDLE.timer = null; }
 function idleLocalAll(){ try{ return JSON.parse(localStorage.getItem(IDLE_LOCAL_KEY)||"[]"); }catch(e){ return []; } }
 function idleLocalSave(list){ try{ localStorage.setItem(IDLE_LOCAL_KEY, JSON.stringify(list)); }catch(e){} }
 function idleLocalList(){
-  const cut = Date.now() - IDLE.ttlHours*3600e3, srv = SRV.cur || "";
+  const cut = idleCut(), srv = SRV.cur || "";
   return idleLocalAll().filter(x=> x.ts > cut && x.server === srv).sort((a,b)=> b.ts - a.ts);
 }
 async function idleLoad(){
@@ -3825,7 +3830,7 @@ async function idleLoad(){
   IDLE.loading = true;
   try{
     const r = await fetch(API+"/idles?server="+encodeURIComponent(server));
-    if(r.ok){ const d = await r.json(); if(server===(SRV.cur||"")){ IDLE.items = d.items||[]; IDLE.ttlHours = d.ttlHours||24; IDLE.server = server; } }
+    if(r.ok){ const d = await r.json(); if(server===(SRV.cur||"")){ IDLE.items = d.items||[]; IDLE.ttlHours = Number(d.ttlHours)||0; IDLE.server = server; } }
   }catch(e){}
   IDLE.loading = false;
   if(currentView==="idle") idleRender();
@@ -3848,7 +3853,7 @@ function idleRowHTML(x, closable){
 }
 function idleRender(){
   if(!$("idle-list")) return;
-  const tag = $("idle-ttl-tag"); if(tag) tag.textContent = "登記 "+IDLE.ttlHours+" 小時後自動下架";
+  const tag = $("idle-ttl-tag"); if(tag) tag.textContent = IDLE.ttlHours > 0 ? "登記 "+IDLE.ttlHours+" 小時後自動下架" : "登記會一直顯示，不掛了請按 ✕ 關閉";
   const items = IDLE.server===(SRV.cur||"") ? IDLE.items : [];
   // 我登記的角色（上方，可按 ✕ 關閉）
   const mine = items.filter(x=>x.mine), mbox = $("idle-mine");
@@ -3882,12 +3887,12 @@ async function idleSubmit(){
       const d = await r.json();
       if(r.status===401){ toast(d.error||"請先登入 Discord"); USER=null; loadUser(); return; }
       if(!r.ok) return toast(d.error||"登記失敗");
-      if(body.server===(SRV.cur||"")){ IDLE.items = d.items||[]; IDLE.ttlHours = d.ttlHours||IDLE.ttlHours; IDLE.server = body.server; }
+      if(body.server===(SRV.cur||"")){ IDLE.items = d.items||[]; IDLE.ttlHours = Number(d.ttlHours)||0; IDLE.server = body.server; }
       updated = !!d.updated;
     }catch(e){ return toast("連線失敗，請稍後再試"); }
   }else{
     // 單機模式：同伺服器同角色只留一筆（再登記＝更新）
-    const list = idleLocalAll().filter(x=> x.ts > Date.now() - IDLE.ttlHours*3600e3);
+    const list = idleLocalAll().filter(x=> x.ts > idleCut());
     const same = list.find(x=> x.server===body.server && x.charId===charId);
     if(same){ Object.assign(same, body, { ts: Date.now() }); updated = true; }
     else list.push({ ...body, id: Date.now(), ts: Date.now(), mine: true });
