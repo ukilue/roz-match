@@ -2,8 +2,8 @@
 // 與前端 public/index.html 及 cron-worker.js 的演算法「完全一致」。
 // ⚠ 若修改組團規則，三處必須同步修改。
 
-// 副本團：59~90級、115級驚駭森靈 → 不分團、不控制職能，全員一團、滿 3 人成團；105級奧丁 → 依職能名額分團
-const DUNGEONS = ["副本團：59~90級", "副本團：105級奧丁", "副本團：115級驚駭森靈"];
+// 副本團：59~90級、115級驚駭森靈、110級古城副本 → 不分團、不控制職能，全員一團、滿 3 人成團；105級奧丁 → 依職能名額分團
+const DUNGEONS = ["副本團：59~90級", "副本團：105級奧丁", "副本團：115級驚駭森靈", "副本團：110級古城副本"];
 const SQUAD_SIZE = 12, MIN_PARTY = 3;   // 每日團預期分團 12 人一團、滿 3 人成團（報名不設上限）
 export const isDungeon = act => DUNGEONS.includes(act);
 const maxOf = act => SQUAD_SIZE;   // 每個預期分團的人數上限（保留函式形式，日後若要分目標設定只改這裡）
@@ -19,7 +19,7 @@ export const DAILY_GROUPS = [
   { lv: 90,  name: "90級",  items: ["崑崙", "天津", "洛陽", "泰國", "龜島"] },
   { lv: 100, name: "100級", items: ["朱諾", "龍洞", "鋼都", "礦3"] },
   { lv: 105, name: "105級", items: ["毀葛", "企北", "研1", "研2"] },
-  { lv: 110, name: "110級", items: ["研3", "小蟲"] },
+  { lv: 110, name: "110級", items: ["研3", "小蟲", "死塔"] },
   { lv: 115, name: "115級", items: ["大蟲"] }
 ];
 export const dailyLevelOf = item => { const g = DAILY_GROUPS.find(x => x.items.includes(item)); return g ? g.lv : 0; };
@@ -38,14 +38,14 @@ export const SKILLS = {
   "騎士": ["物理近傷"], "十字軍": ["犧牲坦", "加農砲", "聖十字審判"], "巫師": ["暴風雪", "怒雷強擊", "隕石術"],
   "賢者": ["地領", "魔力拳"], "鐵匠": ["物理近傷"], "鍊金": ["護貝", "強酸火煙瓶投擲"], "刺客": ["音速投擲", "心靈震波"],
   "流氓": ["背刺", "魅影唸咒(弓)"], "祭司": ["純讚美", "二道聖光", "十字驅魔"], "武僧": ["阿修羅霸皇拳", "金剛不壞"],
-  "獵人": ["銳利射擊", "鳥獵普攻"], "詩人": ["奧義箭亂舞", "不萊奇"], "舞孃": ["奧義箭亂舞", "女神之吻", "為你服務"], "忍者": ["法忍", "投擲風魔飛鏢"]
+  "獵人": ["銳利射擊", "鳥獵普攻"], "詩人": ["奧義箭亂舞", "不萊奇"], "舞孃": ["奧義箭亂舞", "女神之吻", "為你服務"], "忍者": ["法忍", "投擲風魔飛鏢"], "槍手": ["打手"]
 };
 export const skillsOf = m => Array.isArray(m.skills) ? m.skills : String(m.skills || "").split(",").filter(Boolean);
 // 105 級奧丁名額（每團相同，一團 12 人＝必要名額 6 ＋ 其他最多 6）：
 //   犧牲坦 1、地領 1、護貝 1、祭司（任一職能）1、打手 2（下列打手職能任一，不限阿修羅）
 //   打手戰力：阿修羅霸皇拳 3 ＞ 心靈震波 2 ＞ 其餘打手職能 1；團數 ≥ 2 時把所有團的打手（含報了打手職能、佔「其他」名額的人）
 //   重新分配，先讓每團湊滿 2 名打手（第 1 團優先），再讓各團總戰力平均（不偏袒第 1 團）
-const ODIN_DPS = ["阿修羅霸皇拳", "銳利射擊", "奧義箭亂舞", "投擲風魔飛鏢", "心靈震波", "強酸火煙瓶投擲"];
+const ODIN_DPS = ["阿修羅霸皇拳", "銳利射擊", "奧義箭亂舞", "投擲風魔飛鏢", "心靈震波", "強酸火煙瓶投擲", "打手"];
 const ODIN_POWER = { "阿修羅霸皇拳": 3, "心靈震波": 2 };
 const dpsPower = m => skillsOf(m).reduce((p, s) => Math.max(p, ODIN_DPS.includes(s) ? (ODIN_POWER[s] || 1) : 0), 0);
 const isDps = m => dpsPower(m) > 0;
@@ -135,7 +135,7 @@ export function odinTeams(members, readyMs) {
   teams.forEach(t => { t.members = byTs(t.members); fill(t); });
   return { teams: teams.map(t => ({ members: t.members, slot: t.slot, complete: t.complete, missing: t.missing, power: t.power })), waitlist };
 }
-// 成團條件：奧丁→第 1 團必要名額全滿；每日團、其他副本（59~90 級、驚駭森靈）→滿 3 人
+// 成團條件：奧丁→第 1 團必要名額全滿；每日團、其他副本（59~90 級、驚駭森靈、古城副本）→滿 3 人
 const canForm = (act, ms) => {
   if (isOdin(act)) { const t = odinTeams(ms).teams; return t.length > 0 && t[0].complete; }
   return ms.length >= MIN_PARTY;

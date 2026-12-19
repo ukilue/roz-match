@@ -56,6 +56,9 @@ assert.equal(a.find(p => p.act === "每日團：100級").server, "", "舊登記�
 // 驚駭森靈：不限職業、全員一團、滿 3 人成團
 const forest = a.find(p => p.act === "副本團：115級驚駭森靈");
 assert.equal(forest.n, 14); assert.equal(forest.squads.length, 1, "驚駭森靈全員一團不分團"); assert.equal(forest.ok, true);
+// 古城副本：規則同驚駭森靈（不限職業、全員一團、滿 3 人成團）
+const ruins = a.find(p => p.act === "副本團：110級古城副本");
+assert.equal(ruins.n, 13); assert.equal(ruins.squads.length, 1, "古城副本全員一團不分團"); assert.equal(ruins.ok, true);
 // 穩定性：同樣的輸入再算一次結果相同（隨機指派是固定的）
 assert.deepEqual(summarize(server.buildParties(norm(regs), date)), a);
 

@@ -929,6 +929,10 @@ button{touch-action:manipulation}
       <div class="panel-title"><span>📋 更新紀錄</span> <small>網站每次更新的內容，最新的在最上面</small></div>
       <div class="panel-body log-list" style="padding:6px 18px 16px">
         <article class="log-item">
+          <h3><time>2026/12/19</time>新增死塔、古城副本、槍手，廣播揪團找組</h3>
+          <ul><li>每日團新增 110 級項目「死塔」。死塔、研3、大蟲（和原本的研1、研2）標示為較困難，勾選時會提醒建議進 Discord 語音。</li><li>新增副本團「110級古城副本」：角色需 110 級以上，不限職業，登記時一樣要勾職能；同時間的人併成一團，滿 3 人成團（規則和驚駭森靈相同）。</li><li>職業新增「槍手」，副本職能為「打手」；105 級奧丁的打手名額也算槍手。</li><li>每日揪團下方的「遊戲內廣播的揪團」改名「廣播揪團找組」，只列出有提到每日、副本、塔台、死塔、礦3、礦三、研的喊話。</li><li>掛機揪團下方也新增「廣播揪團找組」，列出有提到死掛、原分、A、B、仲介、效率、缺人、掛機、久掛的喊話，一樣可以一鍵複製對方名稱。</li></ul>
+        </article>
+        <article class="log-item">
           <h3><time>2026/12/19</time>新增掛機揪團、登記與所有揪團合併為「每日揪團」</h3>
           <ul><li>功能列的「組隊揪團」改為兩個選項：「每日揪團」與「掛機揪團」。</li><li>每日揪團：登記表單改成精簡版，直接放在揪團清單上方，登記完馬上就能在下方看到自己的團。表單可以按「收合」收起來，手機預設收合，一進來就看得到揪團清單；詳細規則收在「規則說明」裡。</li><li>新增掛機揪團：填角色 ID、等級、職業和想掛的地點（自己打字），想帶隊的可以勾「我是隊長」，送出後就會出現在清單上，大家可以依等級、職業篩選找人一起掛。</li><li>自己登記的角色會列在清單上方「我登記的角色」，按右邊的 ✕ 就能關閉登記；登記 24 小時後也會自動下架。同一個角色再登記一次會更新地點與等級。</li><li>有綁定角色的玩家，掛機清單上的名字旁會出現「💬 私訊」，點了可以直接用 Discord 找他。</li></ul>
         </article>
@@ -944,11 +948,11 @@ button{touch-action:manipulation}
           <h3><time>2026/11/17</time>每日團改版、所有揪團加入遊戲廣播</h3>
           <ul><li>每日團可以跨等級多選項目：登記時勾選要打的項目（例如朱諾＋研3），送出就是開一張新單，你就是隊長。</li><li>加入別人的每日團時，從隊長開放的項目裡勾自己要打的；角色等級要達到所勾項目的等級。</li><li>新增項目：110 級「驚駭小蟲」、115 級「驚駭皇后」。</li><li>「願意當隊長」改為預設不勾。開單的人固定是隊長；人多分出其他團時優先指派有勾選的人，都沒人勾則由系統隨機指派。</li><li>所有揪團下方新增「遊戲內廣播的揪團」：列出最近 1 小時有人在遊戲裡喊的團，可一鍵複製對方名稱回遊戲密他（非本站登記，僅供參考）。</li><li>你已加入的團會標示「✔ 已加入」並排在最前面；「我的揪團」分頁已移除。</li><li>功能列的「組隊揪團」點開後可選「登記揪團」或「所有揪團」。</li></ul>
         </article>
+        <div class="log-older" id="log-older">
         <article class="log-item">
           <h3><time>2026/11/12</time>新增交易排行</h3>
           <ul><li>功能列的「交易買賣」點開後有三個選項：交易買賣、R幣匯率、交易排行。</li><li>交易排行：選伺服器與時間（近 1 日／1 週／1 個月），左邊看最多人收購、右邊看最多人販賣的道具。</li><li>點排行裡的道具，會直接到交易買賣並幫你搜尋好。</li></ul>
         </article>
-        <div class="log-older" id="log-older">
         <article class="log-item">
           <h3><time>2026/11/12</time>新增首頁、手機版功能選單</h3>
           <ul><li>新增首頁，整理網站每次更新的內容；點左上角「RO 樂園佈告欄」或「🏠 首頁」都會回到這裡。</li><li>手機版的功能列改成左上角「≡ 功能」，點一下從左側滑出選單。</li></ul>
@@ -1021,6 +1025,7 @@ button{touch-action:manipulation}
               <option value="每日團">每日團（可跨等級多選項目）</option>
               <option value="副本團：59~90級">副本團：59~90級</option>
               <option value="副本團：105級奧丁">副本團：105級奧丁</option>
+              <option value="副本團：110級古城副本">副本團：110級古城副本</option>
               <option value="副本團：115級驚駭森靈">副本團：115級驚駭森靈</option>
             </select>
           </div>
@@ -1046,7 +1051,7 @@ button{touch-action:manipulation}
             </div>
             <details class="reg-rules">
               <summary>📖 規則說明</summary>
-              <p class="hint"><b>每日團</b>：送出登記時，若同伺服器、同出發時間已有開放你所勾全部項目的單，會直接幫你加入；沒有的話（或勾了「我要另開新單」）就開一張新單，你勾的項目就是這張單開放的項目，其他人在下方清單加入並從中勾選；滿 3 人成團，人多時每 12 人一團、依職業與項目平均分配。<b>副本團</b>：同伺服器、同目標、同出發時間的人自動併成一團，59~90 級與 115 級驚駭森靈滿 3 人成團（不限職業、全員一團）、105 級奧丁依職能名額成團。揪團依左側選的伺服器分開，只有同伺服器的人會在同一團。出發前 10 分鐘機器人會私訊名單與語音頻道，到了出發時間揪團就關閉。</p>
+              <p class="hint"><b>每日團</b>：送出登記時，若同伺服器、同出發時間已有開放你所勾全部項目的單，會直接幫你加入；沒有的話（或勾了「我要另開新單」）就開一張新單，你勾的項目就是這張單開放的項目，其他人在下方清單加入並從中勾選；滿 3 人成團，人多時每 12 人一團、依職業與項目平均分配。<b>副本團</b>：同伺服器、同目標、同出發時間的人自動併成一團，59~90 級、110 級古城副本與 115 級驚駭森靈滿 3 人成團（不限職業、全員一團）、105 級奧丁依職能名額成團。揪團依左側選的伺服器分開，只有同伺服器的人會在同一團。出發前 10 分鐘機器人會私訊名單與語音頻道，到了出發時間揪團就關閉。</p>
               <p class="hint"><b>願意當隊長</b>：開單的人就是隊長；人多分出其他團時，會優先指派有勾選的人，都沒人勾則由系統隨機指派。<b>私人房間</b>：需輸入 4 位數密碼才能加入，同出發時間的一般登記不會被併進來。</p>
             </details>
           </div>
@@ -1060,9 +1065,9 @@ button{touch-action:manipulation}
     </div>
     <div id="all-cards" class="cards"></div>
     <div id="all-empty" class="empty" style="display:none">目前佈告欄上沒有揪團，快去登記第一張吧！</div>
-    <!-- 遊戲內廣播喊的團（非本站登記，僅供參考）：廣播分類「組隊資訊」、最近 1 小時、只在今日顯示 -->
+    <!-- 廣播揪團找組（非本站登記，僅供參考）：廣播分類「組隊資訊」、最近 1 小時、內容含每日團相關關鍵字（LFG_SETS.all） -->
     <div id="lfg-wrap" style="display:none">
-      <div class="lfg-sep"><span>📢 遊戲內廣播的揪團</span><small>非本站登記，僅供參考；最近 1 小時內的喊話</small></div>
+      <div class="lfg-sep"><span>📢 廣播揪團找組</span><small>遊戲內最近 1 小時提到每日、副本、塔台、死塔、礦3、研… 的喊話；非本站登記，僅供參考</small></div>
       <div id="lfg-list" class="cards"></div>
       <div id="lfg-empty" class="empty" style="display:none;padding:22px 10px;font-size:13.5px"></div>
     </div>
@@ -1099,6 +1104,12 @@ button{touch-action:manipulation}
         <div id="idle-list" class="idle-list"></div>
         <div id="idle-empty" class="empty" style="display:none;padding:26px 10px;font-size:14px"></div>
       </div>
+    </div>
+    <!-- 廣播揪團找組（掛機版）：同一份廣播資料，改用掛機相關關鍵字過濾（LFG_SETS.idle） -->
+    <div id="idle-lfg-wrap" style="display:none">
+      <div class="lfg-sep"><span>📢 廣播揪團找組</span><small>遊戲內最近 1 小時提到死掛、原分、仲介、效率、缺人、掛機、久掛… 的喊話；非本站登記，僅供參考</small></div>
+      <div id="idle-lfg-list" class="cards"></div>
+      <div id="idle-lfg-empty" class="empty" style="display:none;padding:22px 10px;font-size:13.5px"></div>
     </div>
   </div>
   </section>
@@ -1336,10 +1347,10 @@ const API = "/api";
 // 你的 Discord 伺服器邀請連結（未登入者將被導向這裡加入）
 const DISCORD_INVITE_URL = "https://discord.gg/zXfD4q5qZ7";
 
-// 副本團：59~90級、115級驚駭森靈 → 不分團、不控制職能，全員一團、滿 3 人成團；105級奧丁 → 依職能名額分團
-const DUNGEONS = ["副本團：59~90級","副本團：105級奧丁","副本團：115級驚駭森靈"];
+// 副本團：59~90級、115級驚駭森靈、110級古城副本 → 不分團、不控制職能，全員一團、滿 3 人成團；105級奧丁 → 依職能名額分團
+const DUNGEONS = ["副本團：59~90級","副本團：105級奧丁","副本團：115級驚駭森靈", "副本團：110級古城副本"];
 const SQUAD_SIZE = 12, MIN_PARTY = 3, POLL_MS = 25000;   // 每日團預期分團 12 人一團、滿 3 人成團（報名不設上限）
-const JOBS = ["騎士","十字軍","巫師","賢者","鐵匠","鍊金","刺客","流氓","祭司","武僧","獵人","詩人","舞孃","忍者"];
+const JOBS = ["騎士","十字軍","巫師","賢者","鐵匠","鍊金","刺客","流氓","祭司","武僧","獵人","詩人","舞孃","忍者","槍手"];
 const isDungeon = act => DUNGEONS.includes(act);
 const maxOf = act => SQUAD_SIZE;   // 每個預期分團的人數上限（保留函式形式，日後若要分目標設定只改這裡）
 const ODIN = "副本團：105級奧丁";
@@ -1354,7 +1365,7 @@ const DAILY_GROUPS = [
   { lv: 90,  name: "90級",  items: ["崑崙", "天津", "洛陽", "泰國", "龜島"] },
   { lv: 100, name: "100級", items: ["朱諾", "龍洞", "鋼都", "礦3"] },
   { lv: 105, name: "105級", items: ["毀葛", "企北", "研1", "研2"] },
-  { lv: 110, name: "110級", items: ["研3", "小蟲"] },
+  { lv: 110, name: "110級", items: ["研3", "小蟲", "死塔"] },
   { lv: 115, name: "115級", items: ["大蟲"] }
 ];
 const dailyLevelOf = item => { const g = DAILY_GROUPS.find(x => x.items.includes(item)); return g ? g.lv : 0; };
@@ -1373,14 +1384,14 @@ const SKILLS = {
   "騎士": ["物理近傷"], "十字軍": ["犧牲坦", "加農砲", "聖十字審判"], "巫師": ["暴風雪", "怒雷強擊", "隕石術"],
   "賢者": ["地領", "魔力拳"], "鐵匠": ["物理近傷"], "鍊金": ["護貝", "強酸火煙瓶投擲"], "刺客": ["音速投擲", "心靈震波"],
   "流氓": ["背刺", "魅影唸咒(弓)"], "祭司": ["純讚美", "二道聖光", "十字驅魔"], "武僧": ["阿修羅霸皇拳", "金剛不壞"],
-  "獵人": ["銳利射擊", "鳥獵普攻"], "詩人": ["奧義箭亂舞", "不萊奇"], "舞孃": ["奧義箭亂舞", "女神之吻", "為你服務"], "忍者": ["法忍", "投擲風魔飛鏢"]
+  "獵人": ["銳利射擊", "鳥獵普攻"], "詩人": ["奧義箭亂舞", "不萊奇"], "舞孃": ["奧義箭亂舞", "女神之吻", "為你服務"], "忍者": ["法忍", "投擲風魔飛鏢"], "槍手": ["打手"]
 };
 const skillsOf = m => Array.isArray(m.skills) ? m.skills : String(m.skills || "").split(",").filter(Boolean);
 // 105 級奧丁名額（每團相同，一團 12 人＝必要名額 6 ＋ 其他最多 6）：
 //   犧牲坦 1、地領 1、護貝 1、祭司（任一職能）1、打手 2（下列打手職能任一，不限阿修羅）
 //   打手戰力：阿修羅霸皇拳 3 ＞ 心靈震波 2 ＞ 其餘打手職能 1；團數 ≥ 2 時把所有團的打手（含報了打手職能、佔「其他」名額的人）
 //   重新分配，先讓每團湊滿 2 名打手（第 1 團優先），再讓各團總戰力平均（不偏袒第 1 團）
-const ODIN_DPS = ["阿修羅霸皇拳", "銳利射擊", "奧義箭亂舞", "投擲風魔飛鏢", "心靈震波", "強酸火煙瓶投擲"];
+const ODIN_DPS = ["阿修羅霸皇拳", "銳利射擊", "奧義箭亂舞", "投擲風魔飛鏢", "心靈震波", "強酸火煙瓶投擲", "打手"];
 const ODIN_POWER = { "阿修羅霸皇拳": 3, "心靈震波": 2 };
 const dpsPower = m => skillsOf(m).reduce((p, s) => Math.max(p, ODIN_DPS.includes(s) ? (ODIN_POWER[s] || 1) : 0), 0);
 const isDps = m => dpsPower(m) > 0;
@@ -1470,7 +1481,7 @@ function odinTeams(members, readyMs) {
   teams.forEach(t => { t.members = byTs(t.members); fill(t); });
   return { teams: teams.map(t => ({ members: t.members, slot: t.slot, complete: t.complete, missing: t.missing, power: t.power })), waitlist };
 }
-// 成團條件：奧丁→第 1 團必要名額全滿；每日團、其他副本（59~90 級、驚駭森靈）→滿 3 人
+// 成團條件：奧丁→第 1 團必要名額全滿；每日團、其他副本（59~90 級、驚駭森靈、古城副本）→滿 3 人
 const canForm = (act, ms) => {
   if (isOdin(act)) { const t = odinTeams(ms).teams; return t.length > 0 && t[0].complete; }
   return ms.length >= MIN_PARTY;
@@ -1574,7 +1585,7 @@ function updateNavMine(){
   if(!mvpOk && currentView==="mvp") showView("index");
   else if(mvpOk && PENDING_VIEW==="mvp"){ PENDING_VIEW = null; showView("mvp"); }
   // 登入狀態改變後，正在看的廣播／MVP 頁重新載入（例如登出後要顯示登入提示、登入後要抓資料）
-  if(currentView==="bc") bcEnter(); if(currentView==="mvp") mvpEnter(); if(currentView==="trade") tradeEnter(); if(currentView==="bind") bindEnter(); if(currentView==="bc" || currentView==="trade" || currentView==="all" || currentView==="idle") dmLoad(); if(currentView==="all") lfgEnter(); if(currentView==="idle") idleLoad();
+  if(currentView==="bc") bcEnter(); if(currentView==="mvp") mvpEnter(); if(currentView==="trade") tradeEnter(); if(currentView==="bind") bindEnter(); if(currentView==="bc" || currentView==="trade" || currentView==="all" || currentView==="idle") dmLoad(); if(currentView==="all" || currentView==="idle") lfgEnter(); if(currentView==="idle") idleLoad();
   // 組隊揪團頁最上方的登入提示列（未登入／未加入伺服器時顯示）
   const bar = $("login-bar");
   if(bar){
@@ -1806,7 +1817,7 @@ function buildParties(regs, dateStr){
 // ── 一個「揪團」＝同目標、同房間、同出發時間的整群人：共用一個編號、一個留言板 ──
 // 群內另外算出「預期分團」squads，只用於明細顯示，加人時可動態變動，不影響揪團本身：
 //   每日團 → 12 人一團，同一 Discord 帳號的角色優先同團，再依職業平均
-//   副本團：59~90級、115級驚駭森靈 → 不分團、不控制職能，全員一團
+//   副本團：59~90級、115級驚駭森靈、110級古城副本 → 不分團、不控制職能，全員一團
 //   副本團：105級奧丁 → 依職能名額分團（見 odinTeams），未成團的團標示缺少的名額
 // 每團另有 complete（是否成團）與 missing（奧丁缺少的必要名額）；waitlist＝奧丁名額不足而候補的人（伺服器登記時即擋下，正常不會出現）
 // ── 隊長與鎖定（三處一致）──
@@ -2010,7 +2021,8 @@ function showView(v){
     $("view-"+x).classList.toggle("show", x===v);
     $("nav-"+x).classList.toggle("active", x===v);
   });
-  if(v==="all"){ renderAll(); lfgEnter(); updateDailyHint(); } else lfgLeave();
+  if(v==="all"){ renderAll(); updateDailyHint(); }
+  if(v==="all" || v==="idle") lfgEnter(); else lfgLeave();
   if(v==="idle") idleEnter(); else idleLeave();
   if(v==="bc") bcEnter(); else bcLeave();
   if(v==="mvp") mvpEnter(); else mvpLeave();
@@ -2106,19 +2118,22 @@ function renderAll(){
   if(q && !upcoming.length) $("all-empty").textContent = "找不到符合「"+q+"」的揪團";
   else $("all-empty").textContent = "目前佈告欄上沒有揪團，快去登記第一張吧！";
 }
-/* ─── 所有揪團下方：遊戲內廣播喊的團（非本站登記，僅供參考） ───
-   資料：GET /api/broadcasts?cat=組隊資訊&server=（需登入）；只留最近 1 小時、同一發話者只留最新一則；只在「今日」顯示。
-   目標標籤：以每日團項目與副本關鍵字比對喊話內容，比對不到就不標。每 30 秒更新。 */
+/* ─── 廣播揪團找組（每日揪團、掛機揪團下方；非本站登記，僅供參考） ───
+   資料：GET /api/broadcasts?cat=組隊資訊&server=（需登入），兩頁共用同一份；只留最近 1 小時、同一發話者只留最新一則、每 30 秒更新。
+   各頁只列出內容含該頁關鍵字的喊話（LFG_SETS），卡片的「關鍵字」標出比對到的字。比對區分大小寫（A、B 只比對大寫）。 */
 const LFG = { items:[], loaded:false, loading:false, timer:null };
 const LFG_WINDOW = 3600, LFG_POLL_MS = 30000;
-const LFG_KEYS = DAILY_TAGS[DAILY].concat(["奧丁", "森靈"]);
+const LFG_SETS = {
+  all:  { keys:["每日", "副本", "塔台", "死塔", "礦3", "礦三", "研"], wrap:"lfg-wrap", list:"lfg-list", empty:"lfg-empty" },
+  idle: { keys:["死掛", "原分", "A", "B", "仲介", "效率", "缺人", "掛機", "久掛"], wrap:"idle-lfg-wrap", list:"idle-lfg-list", empty:"idle-lfg-empty" }
+};
 function lfgEnter(){
   lfgRender(); lfgLoad();
   clearInterval(LFG.timer); LFG.timer = setInterval(()=>{ if(!document.hidden) lfgLoad(); }, LFG_POLL_MS);
 }
 function lfgLeave(){ clearInterval(LFG.timer); LFG.timer = null; }
 async function lfgLoad(){
-  if(LFG.loading || currentView!=="all" || VIEW_DAY!==0 || needLoginGate() || !SRV.cur) return;
+  if(LFG.loading || !LFG_SETS[currentView] || needLoginGate() || !SRV.cur) return;
   LFG.loading = true;
   const server = SRV.cur;
   try{
@@ -2127,26 +2142,28 @@ async function lfgLoad(){
   }catch(e){}
   LFG.loading = false;
 }
+const lfgMatch = (set, b) => set.keys.filter(k=>(b.message||"").includes(k));
 function lfgRender(){
-  const wrap = $("lfg-wrap"); if(!wrap) return;
-  if(VIEW_DAY!==0 || !store.online){ wrap.style.display = "none"; return; }
+  const set = LFG_SETS[currentView]; if(!set) return;
+  const wrap = $(set.wrap); if(!wrap) return;
+  if(!store.online || (currentView==="all" && VIEW_DAY!==0)){ wrap.style.display = "none"; return; }
   wrap.style.display = "";
-  const list = $("lfg-list"), empty = $("lfg-empty");
-  if(needLoginGate()){ list.innerHTML = ""; empty.style.display = ""; empty.textContent = "登入 Discord 後可查看遊戲內廣播的揪團。"; return; }
-  const now = Math.floor(Date.now()/1000), q = ($("search-q") ? $("search-q").value : "").trim().toLowerCase();
+  const list = $(set.list), empty = $(set.empty);
+  if(needLoginGate()){ list.innerHTML = ""; empty.style.display = ""; empty.textContent = "登入 Discord 後可查看遊戲內的廣播揪團。"; return; }
+  const now = Math.floor(Date.now()/1000);
   const seen = new Set();
-  let items = LFG.items.filter(b=> b.ts >= now - LFG_WINDOW).sort((a,b)=>b.ts-a.ts)
-    .filter(b=>{ const k = b.sender || b.id; if(seen.has(k)) return false; seen.add(k); return true; });
-  if(q) items = items.filter(b=> (b.message||"").toLowerCase().includes(q) || (b.sender||"").toLowerCase().includes(q));
-  if(!items.length){ list.innerHTML = ""; empty.style.display = ""; empty.textContent = !LFG.loaded ? "載入中…" : (q ? "廣播中找不到符合「"+q+"」的喊話" : "最近 1 小時沒有人在遊戲內廣播揪團。"); return; }
+  const items = LFG.items.filter(b=> b.ts >= now - LFG_WINDOW).sort((a,b)=>b.ts-a.ts)
+    .filter(b=>{ const k = b.sender || b.id; if(seen.has(k)) return false; seen.add(k); return true; })
+    .filter(b=> lfgMatch(set, b).length > 0);
+  if(!items.length){ list.innerHTML = ""; empty.style.display = ""; empty.textContent = !LFG.loaded ? "載入中…" : "最近 1 小時沒有相關的廣播喊話。"; return; }
   empty.style.display = "none";
   list.innerHTML = items.map((b,i)=>{
-    const tags = LFG_KEYS.filter(k=>(b.message||"").includes(k));
+    const tags = lfgMatch(set, b);
     const mins = Math.max(0, Math.floor((now-b.ts)/60));
     return `<div class="card lfg-card">
       <span class="stamp lfg">廣播</span>
       <div class="row" style="margin-top:0"><b>廣播時間</b><span title="${mvpFmt(b.ts)}">${mins<1?"剛剛":mins+" 分鐘前"}（${mvpFmt(b.ts).slice(6)}）</span></div>
-      <div class="row"><b>目標</b>${tags.length?`<span class="tags-row" style="margin:0">${tags.map(t=>`<span class="day-tag">${esc(t)}</span>`).join("")}</span>`:'<span style="color:#8a7858">（未辨識，請看內容）</span>'}</div>
+      <div class="row"><b>關鍵字</b><span class="tags-row" style="margin:0">${tags.map(t=>`<span class="day-tag">${esc(t)}</span>`).join("")}</span></div>
       <div class="lfg-msg">${esc(b.message)}</div>
       <div class="lfg-foot"><span class="bc-sender">${esc(b.sender||"（未知）")}</span>${dmBtn(b.sender)}${b.sender?`<button class="lfg-copy" onclick="lfgCopy(this, ${i})">📋 複製名稱</button>`:""}</div>
     </div>`;
@@ -2520,7 +2537,7 @@ async function processChatQueue(){   // 依序送出，狂按也不會漏或亂�
 }
 
 /* ─── 登記 / 加入 ─── */
-const LEVEL_REQ = {"每日團":90,"每日團：90級":90,"每日團：100級":100,"每日團：105級":105,"每日團：110級":110,"副本團：59~90級":59,"副本團：105級奧丁":105,"副本團：115級驚駭森靈":115};
+const LEVEL_REQ = {"每日團":90,"每日團：90級":90,"每日團：100級":100,"每日團：105級":105,"每日團：110級":110,"副本團：59~90級":59,"副本團：105級奧丁":105,"副本團：115級驚駭森靈":115,"副本團：110級古城副本":110};
 function levelCheck(activity, level, skills){
   const lv = Number(level);
   if(!Number.isInteger(lv) || lv < 1) return "請輸入正確的角色等級";
@@ -2535,7 +2552,7 @@ function levelCheck(activity, level, skills){
 }
 // 勾選框：副本團依職業列出 SKILLS[job]（至少一項）；每日團列出該目標的細項 DAILY_TAGS[act]（可不選）。預設全不勾。prefix "f"＝登記卡、"j"＝明細加入表單
 // 較困難的細項：勾選時該選項以橘色高亮，並在下方顯示「此目標較困難，建議需進 Discord 語音」提示
-const HARD_TAGS = { "每日團：105級": ["研1", "研2"], "每日團": ["研1", "研2"] };
+const HARD_TAGS = { "每日團：105級": ["研1", "研2"], "每日團：110級": ["研3"], "每日團": ["研1", "研2", "研3", "死塔", "大蟲"] };
 const isHardTag = (act, k) => (HARD_TAGS[act] || []).includes(k);
 // allowed：新制每日團的加入表單只列出隊長開放的項目（p.opts）；登記表單（開單）列出全部
 function skillBoxesHTML(prefix, job, checked, act, allowed){
@@ -2967,7 +2984,7 @@ function serverReload(){
   else if(currentView==="mvp") mvpEnter();
   DM.map = {}; DM.server = null; if(currentView==="bc" || currentView==="trade" || currentView==="all" || currentView==="idle") dmLoad(true);
   IDLE.items = []; IDLE.server = null; if(currentView==="idle") idleLoad();
-  LFG.items = []; LFG.loaded = false; if(currentView==="all") lfgEnter();
+  LFG.items = []; LFG.loaded = false; if(currentView==="all" || currentView==="idle") lfgEnter();
   // 組隊揪團：清掉舊伺服器的揪團、關掉開著的明細，重新載入；身份卡改列新伺服器的角色
   closeModal(); REGS = []; PARTIES = [];
   if(currentView==="all") renderAll();
@@ -3427,7 +3444,7 @@ function dmRefreshViews(){
   if(currentView==="bc" && typeof bcRender==="function") bcRender();
   if(currentView==="trade"){ if(TRADE.itemId) tradeItemRender(); else tradeRender(); }
   if(currentView==="all") lfgRender();
-  if(currentView==="idle") idleRender();
+  if(currentView==="idle"){ idleRender(); lfgRender(); }
 }
 // 發話者名稱旁的私訊按鈕（沒綁定就回空字串）
 function dmBtn(name){

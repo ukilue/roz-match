@@ -76,6 +76,15 @@ assert.match((await post(A, { charId: "森靈低", level: 114, activity: "副本
 assert.equal((await post(A, { charId: "森靈甲", activity: "副本團：115級驚駭森靈", skills: [] })).status, 400, "驚駭森靈需勾職能");
 assert.equal((await post(A, { charId: "森靈甲", activity: "副本團：115級驚駭森靈", skills: ["物理近傷"] })).status, 200);
 assert.equal((await post(B, { charId: "森靈乙", job: "祭司", activity: "副本團：115級驚駭森靈", skills: ["純讚美"] })).status, 200, "不限職業");
+// 古城副本：110 級以上、不限職業、需勾職能；槍手職能「打手」
+assert.match((await post(A, { charId: "古城低", level: 109, activity: "副本團：110級古城副本", skills: ["物理近傷"] })).error, /110/);
+assert.equal((await post(A, { charId: "古城甲", activity: "副本團：110級古城副本", skills: [] })).status, 400, "古城副本需勾職能");
+assert.equal((await post(A, { charId: "古城甲", level: 110, activity: "副本團：110級古城副本", skills: ["物理近傷"] })).status, 200);
+assert.equal((await post(B, { charId: "古城槍手", job: "槍手", activity: "副本團：110級古城副本", skills: ["打手"] })).status, 200, "槍手可登記、職能打手");
+assert.equal((await post(B, { charId: "槍手錯職能", job: "槍手", activity: "副本團：110級古城副本", skills: ["物理近傷"] })).status, 400, "槍手職能只有打手");
+// 每日團新項目「死塔」：110 級
+assert.match((await post(A, { charId: "死塔低", level: 109, skills: ["死塔"], newParty: true })).error, /等級不足/);
+assert.equal((await post(A, { charId: "死塔甲", level: 110, skills: ["死塔"], newParty: true })).status, 200);
 // 分伺服器前的舊登記（server 空字串）：可照常加入（沿用空字串），但不能用空字串開新揪團
 sqlite.prepare("INSERT INTO regs (uid, discordId, charId, level, job, activity, startHM, endHM, date, skills, party, server, ts) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
   .run("old1", "userOld", "舊騎士", 100, "騎士", "副本團：59~90級", start, start, date, "物理近傷", "", "", 1);

@@ -8,7 +8,7 @@ import { getSession, json, needLogin, needMember } from "./_auth.js";
 
 export const IDLE_TTL_HOURS = 24;     // 登記保留時間（要改長短只改這裡）
 export const MAX_IDLES = 5;           // 每個帳號同時最多幾筆登記
-const JOBS = ["騎士","十字軍","巫師","賢者","鐵匠","鍊金","刺客","流氓","祭司","武僧","獵人","詩人","舞孃","忍者"];
+const JOBS = ["騎士","十字軍","巫師","賢者","鐵匠","鍊金","刺客","流氓","祭司","武僧","獵人","詩人","舞孃","忍者","槍手"];
 const NAME_MAX = 24, PLACE_MAX = 30;
 const ttlMs = () => IDLE_TTL_HOURS * 3600e3;
 const bad = (msg, status = 400) => json({ error: msg }, status);
